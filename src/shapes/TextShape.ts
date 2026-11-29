@@ -66,6 +66,10 @@ export class TextShape extends Shape {
     return `(${Shape.fmt(this.x)},${Shape.fmt(this.y)}) "${this.content}"`;
   }
 
+  getPositionLabel(): string {
+    return `(${Shape.fmt(this.x)},${Shape.fmt(this.y)})`;
+  }
+
   getShowDetail(): string {
     const lines = [`  x=${Shape.fmt(this.x)} y=${Shape.fmt(this.y)}`, `  text="${this.content}"`];
     const styles = this.getStyleShowLines();

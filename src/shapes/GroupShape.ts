@@ -111,6 +111,10 @@ export class GroupShape extends Shape {
 
   // ---- 显示信息 ----
 
+  isContainer(): boolean {
+    return true;
+  }
+
   getShapeType(): string {
     return 'g';
   }

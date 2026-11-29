@@ -86,6 +86,27 @@ export abstract class Shape {
     return !!(this._fill || this._stroke || this._strokeWidth);
   }
 
+  // ---- 容器判断（供 Command 层格式化输出） ----
+  isContainer(): boolean {
+    return false;
+  }
+
+  // ---- 位置标签（供 move 命令输出） ----
+  // 叶子图形返回 (x,y) 格式；容器返回空串（容器用 delta 格式）
+  getPositionLabel(): string {
+    return '';
+  }
+
+  // ---- 移除样式属性（供 SetCommand undo） ----
+  unset(attr: string): void {
+    switch (attr) {
+      case 'fill': this._fill = undefined; break;
+      case 'stroke': this._stroke = undefined; break;
+      case 'stroke-width': this._strokeWidth = undefined; break;
+      default: throw new Error(`cannot unset attribute: ${attr}`);
+    }
+  }
+
   // ---- 数字格式化 ----
   protected static fmt(n: number): string {
     if (Number.isInteger(n)) return String(n);

@@ -67,6 +67,10 @@ export class CircleShape extends Shape {
     return label;
   }
 
+  getPositionLabel(): string {
+    return `(${Shape.fmt(this.cx)},${Shape.fmt(this.cy)})`;
+  }
+
   getShowDetail(): string {
     const lines = [`  cx=${Shape.fmt(this.cx)} cy=${Shape.fmt(this.cy)} r=${Shape.fmt(this.r)}`];
     const styles = this.getStyleShowLines();

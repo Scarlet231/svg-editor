@@ -72,6 +72,10 @@ export class RectShape extends Shape {
     return label;
   }
 
+  getPositionLabel(): string {
+    return `(${Shape.fmt(this.x)},${Shape.fmt(this.y)})`;
+  }
+
   getShowDetail(): string {
     const lines = [`  x=${Shape.fmt(this.x)} y=${Shape.fmt(this.y)} w=${Shape.fmt(this.width)} h=${Shape.fmt(this.height)}`];
     const styles = this.getStyleShowLines();

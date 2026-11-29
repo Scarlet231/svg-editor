@@ -72,6 +72,10 @@ export class EllipseShape extends Shape {
     return label;
   }
 
+  getPositionLabel(): string {
+    return `(${Shape.fmt(this.cx)},${Shape.fmt(this.cy)})`;
+  }
+
   getShowDetail(): string {
     const lines = [`  cx=${Shape.fmt(this.cx)} cy=${Shape.fmt(this.cy)} rx=${Shape.fmt(this.rx)} ry=${Shape.fmt(this.ry)}`];
     const styles = this.getStyleShowLines();

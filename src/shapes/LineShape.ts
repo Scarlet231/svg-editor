@@ -74,6 +74,10 @@ export class LineShape extends Shape {
     return label;
   }
 
+  getPositionLabel(): string {
+    return `(${Shape.fmt(this.x1)},${Shape.fmt(this.y1)})`;
+  }
+
   getShowDetail(): string {
     const lines = [`  x1=${Shape.fmt(this.x1)} y1=${Shape.fmt(this.y1)} x2=${Shape.fmt(this.x2)} y2=${Shape.fmt(this.y2)}`];
     const styles = this.getStyleShowLines();

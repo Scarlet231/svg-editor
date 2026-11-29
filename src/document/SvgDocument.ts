@@ -253,9 +253,10 @@ export class SvgDocument {
     parent!.removeChild(container);
     this.idIndex.delete(gid);
 
-    // 子图形按原顺序插入到容器的原位置
+    // 子图形从容器摘出后插入到容器的原位置
     for (let i = 0; i < children.length; i++) {
-      parent!.addChildAt(children[i], containerIndex + i);
+      container.removeChild(children[i]); // 先从容器摘除
+      parent!.addChildAt(children[i], containerIndex + i); // 再插入父级
     }
 
     return children;
@@ -402,6 +403,48 @@ export class SvgDocument {
   }
 
   // ==================== 辅助 ====================
+
+  /** 将图形移到根级（从当前父容器摘出） */
+  moveShapeToRoot(shapeId: string): void {
+    const shape = this.idIndex.get(shapeId);
+    if (!shape) {
+      throw new Error(`no such shape: ${shapeId}`);
+    }
+    this.detachShape(shape);
+    this.rootChildren.push(shape);
+  }
+
+  /** 获取图形在其父级中的索引位置 */
+  getShapeIndex(id: string): number {
+    const shape = this.idIndex.get(id);
+    if (!shape) {
+      throw new Error(`no such shape: ${id}`);
+    }
+    const parent = shape.parent;
+    if (parent) {
+      return parent.indexOfChild(shape);
+    }
+    return this.rootChildren.indexOf(shape);
+  }
+
+  /** 将图形移到其父级中的指定索引位置 */
+  moveToIndex(id: string, index: number): void {
+    const shape = this.idIndex.get(id);
+    if (!shape) {
+      throw new Error(`no such shape: ${id}`);
+    }
+    const parent = shape.parent;
+    if (parent) {
+      parent.removeChild(shape);
+      parent.addChildAt(shape, index);
+    } else {
+      const idx = this.rootChildren.indexOf(shape);
+      if (idx >= 0) {
+        this.rootChildren.splice(idx, 1);
+        this.rootChildren.splice(index, 0, shape);
+      }
+    }
+  }
 
   /** 检查 descendant 是否是 ancestor 的子孙（不含自身） */
   private isDescendant(ancestor: Shape, descendant: Shape): boolean {
