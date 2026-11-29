@@ -1,0 +1,13 @@
+{
+  "name": "svg-editor",
+  "version": "0.1.0",
+  "description": "SVG Editor CLI - Lab1 Phase 1",
+  "scripts": {
+    "cli": "tsx src/index.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0",
+    "@types/node": "^22.0.0"
+  }
+}
