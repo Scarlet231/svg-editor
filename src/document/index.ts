@@ -1,0 +1,1 @@
+export { SvgDocument } from './SvgDocument';
