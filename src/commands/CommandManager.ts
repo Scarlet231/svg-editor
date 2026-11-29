@@ -61,6 +61,13 @@ export class CommandManager {
     return result;
   }
 
+  /** 文档命令后锁定 undo/redo（清空栈 + 上锁），不执行任何 Command */
+  lockDocument(): void {
+    this.locked = true;
+    this.undoStack = [];
+    this.redoStack = [];
+  }
+
   isLocked(): boolean {
     return this.locked;
   }

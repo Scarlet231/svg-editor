@@ -123,7 +123,7 @@ export class ShapeFactory {
   create(type: string, id: string, params: string[]): Shape {
     const creator = this.registry.get(type);
     if (!creator) {
-      throw new Error(`unknown shape type: ${type}`);
+      throw new Error(`unknown shape type: ${type} (is the plugin loaded?)`);
     }
     return creator(id, params);
   }
