@@ -3,6 +3,8 @@
  * 运行: npx tsx tests/test-io.ts
  */
 import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import { SvgWriter } from '../src/io/SvgWriter';
 import { SvgReader } from '../src/io/SvgReader';
 import { SvgDocument } from '../src/document';
@@ -11,7 +13,7 @@ import { assert, assertEqual, assertThrows, moduleSummary } from './test-utils';
 
 console.log('=== IO Module Tests ===');
 
-const TMP = '/tmp/svg-editor-test';
+const TMP = path.join(os.tmpdir(), 'svg-editor-test');
 
 // Save to file
 const doc = new SvgDocument(800, 600);
@@ -61,7 +63,7 @@ assertEqual(otherDoc.getTreeString(), `svg (400x300)
 └── ellipse#e1  cx=1 cy=2 rx=3 ry=4`, 'IO: other.svg tree matches assignment spec');
 
 // Read non-existent file
-assertThrows(() => SvgReader.read('/tmp/nonexistent-file.svg'), 'cannot read file', 'IO: read non-existent file throws');
+assertThrows(() => SvgReader.read(path.join(os.tmpdir(), 'svg-editor-nonexistent-file.svg')), 'cannot read file', 'IO: read non-existent file throws');
 
 // Save empty document
 const emptyDoc = new SvgDocument(100, 100);

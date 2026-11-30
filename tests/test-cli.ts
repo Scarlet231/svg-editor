@@ -4,10 +4,15 @@
  *
  * 通过 Repl.processLine() 模拟用户输入，验证命令解析、分发、输出格式。
  */
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import { Repl } from '../src/cli/Repl';
 import { assert, assertEqual, assertThrows, moduleSummary } from './test-utils';
 
 console.log('=== CLI End-to-End Tests ===');
+
+const CLI_SAVE = path.join(os.tmpdir(), 'svg-cli-test.svg');
 
 // 辅助：创建一个新的 Repl 实例
 function newRepl(): Repl {
@@ -126,7 +131,7 @@ assertThrows(() => repl3.processLine('ungroup r1'), 'not a container', 'CLI: ung
 assertThrows(() => repl3.processLine('unknowncmd'), 'unknown command', 'CLI: unknown command error');
 
 // save 后 undo 锁定
-repl3.processLine('save /tmp/svg-cli-test.svg');
+repl3.processLine(`save ${CLI_SAVE}`);
 assertThrows(() => repl3.processLine('undo'), 'undo not allowed after io command', 'CLI: undo locked after save');
 
 // canvas 显示
@@ -144,7 +149,6 @@ assert(helpOutput.includes('create'), 'CLI: help includes create');
 assert(helpOutput.includes('undo'), 'CLI: help includes undo');
 
 // 清理
-import * as fs from 'fs';
-try { fs.unlinkSync('/tmp/svg-cli-test.svg'); } catch {}
+try { fs.unlinkSync(CLI_SAVE); } catch {}
 
 moduleSummary('CLI');
