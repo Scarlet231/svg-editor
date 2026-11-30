@@ -3,7 +3,14 @@
   "version": "0.1.0",
   "description": "SVG Editor CLI - Lab1 Phase 1",
   "scripts": {
-    "cli": "tsx src/index.ts"
+    "cli": "tsx src/index.ts",
+    "test": "tsx tests/run-all.ts",
+    "test:shapes": "tsx tests/test-shapes.ts",
+    "test:factory": "tsx tests/test-factory.ts",
+    "test:document": "tsx tests/test-document.ts",
+    "test:io": "tsx tests/test-io.ts",
+    "test:commands": "tsx tests/test-commands.ts",
+    "test:cli": "tsx tests/test-cli.ts"
   },
   "devDependencies": {
     "typescript": "^5.0.0",
